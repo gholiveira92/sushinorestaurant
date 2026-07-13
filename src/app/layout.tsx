@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import { Spectral, Zen_Kaku_Gothic_New } from "next/font/google";
+import "./globals.css";
+
+const displayFont = Spectral({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+const bodyFont = Zen_Kaku_Gothic_New({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
+});
+
+const siteUrl = "https://sushinorestaurant.com.br";
+const title = "Sushino Restaurant | Rodízio Japonês em Santo Anastácio - SP";
+const description =
+  "Rodízio japonês completo em Santo Anastácio, SP. Pratos feitos na hora, bebida e sobremesa inclusas. Terça a domingo, das 18h às 23h. Reserve pelo WhatsApp.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: title,
+    template: "%s | Sushino Restaurant",
+  },
+  description,
+  keywords: [
+    "rodízio japonês Santo Anastácio",
+    "sushi Santo Anastácio",
+    "restaurante japonês Santo Anastácio SP",
+    "rodízio de sushi",
+    "comida japonesa Santo Anastácio",
+    "Sushino Restaurant",
+  ],
+  authors: [{ name: "Sushino Restaurant" }],
+  alternates: { canonical: siteUrl },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: siteUrl,
+    siteName: "Sushino Restaurant",
+    title,
+    description,
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Sushino Restaurant" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.jpg"],
+  },
+  robots: { index: true, follow: true },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: "Sushino Restaurant",
+  image: `${siteUrl}/og-image.jpg`,
+  url: siteUrl,
+  telephone: "+55-18-3263-6019",
+  servesCuisine: ["Japanese", "Sushi"],
+  priceRange: "R$99 - R$190",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Av. José Bonifácio, 660",
+    addressLocality: "Santo Anastácio",
+    addressRegion: "SP",
+    postalCode: "19360-000",
+    addressCountry: "BR",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "18:00",
+      closes: "23:00",
+    },
+  ],
+  sameAs: ["https://www.instagram.com/sushinorestaurant/"],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.6",
+    reviewCount: "250",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR" className={`${displayFont.variable} ${bodyFont.variable} h-full`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col antialiased">{children}</body>
+    </html>
+  );
+}

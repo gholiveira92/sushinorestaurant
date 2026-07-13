@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #120e0d;
+  --ink-soft: #1c1512;
+  --paper: #f2e9d8;
+  --paper-dim: #cfc2a4;
+  --red: #b30500;
+  --red-bright: #e21b0e;
+  --gold: #c79a4b;
+  --gold-soft: #8a7245;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-red: var(--red);
+  --color-red-bright: var(--red-bright);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body), sans-serif;
+  position: relative;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+.kanji-watermark {
+  font-family: var(--font-display), serif;
+  color: var(--paper);
+  opacity: 0.045;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.divider-fish {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft) 20%, var(--gold-soft) 80%, transparent);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise-in {
+  animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+.float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+::selection {
+  background: var(--red-bright);
+  color: var(--paper);
+}
+
+/* thin gold scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-soft);
+  border-radius: 999px;
+}

@@ -87,6 +87,11 @@ const jsonLd = {
   },
   menu: site.menuUrl,
   sameAs: [site.instagram, site.menuUrl],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.6",
+    reviewCount: "16",
+  },
 };
 
 export default function RootLayout({

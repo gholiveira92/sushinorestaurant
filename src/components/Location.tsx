@@ -3,9 +3,7 @@ import { site, whatsappLink } from "@/lib/site-data";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
 export default function Location() {
-  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
-    site.mapsQuery
-  )}&output=embed`;
+  const mapSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&output=embed`;
 
   return (
     <section id="local" className="relative bg-ink-soft py-28">
@@ -31,7 +29,11 @@ export default function Location() {
             </div>
             <div>
               <dt className="text-xs tracking-wide text-gold uppercase">Contato</dt>
-              <dd className="mt-1">{site.phoneDisplay}</dd>
+              <dd className="mt-1">
+                <a href={`tel:+${site.whatsappNumber}`} className="hover:text-gold">
+                  {site.phoneDisplay}
+                </a>
+              </dd>
             </div>
           </dl>
 

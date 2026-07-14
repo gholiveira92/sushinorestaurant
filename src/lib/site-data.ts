@@ -9,7 +9,7 @@ export const site = {
   },
   instagram: "https://www.instagram.com/sushinorestaurant/",
   menuUrl: "https://menu.beefood.com.br/sushino/",
-  mapsQuery: "Sushino Restaurant, Av. José Bonifácio, 660, Santo Anastácio - SP",
+  geo: { lat: -21.9802755, lng: -51.6549325 },
   hours: "Terça a domingo, das 18h às 23h",
 };
 

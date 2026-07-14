@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Spectral, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Spectral, Work_Sans } from "next/font/google";
 import "./globals.css";
+import { site } from "@/lib/site-data";
 
 const displayFont = Spectral({
   variable: "--font-display",
@@ -8,7 +9,7 @@ const displayFont = Spectral({
   weight: ["500", "600", "700"],
 });
 
-const bodyFont = Zen_Kaku_Gothic_New({
+const bodyFont = Work_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["300", "400", "500", "700"],
@@ -62,7 +63,7 @@ const jsonLd = {
   url: siteUrl,
   telephone: "+55-18-3263-6019",
   servesCuisine: ["Japanese", "Sushi"],
-  priceRange: "R$99 - R$190",
+  priceRange: "R$25 - R$190",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Av. José Bonifácio, 660",
@@ -79,12 +80,13 @@ const jsonLd = {
       closes: "23:00",
     },
   ],
-  sameAs: ["https://www.instagram.com/sushinorestaurant/"],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.6",
-    reviewCount: "250",
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: site.geo.lat,
+    longitude: site.geo.lng,
   },
+  menu: site.menuUrl,
+  sameAs: [site.instagram, site.menuUrl],
 };
 
 export default function RootLayout({

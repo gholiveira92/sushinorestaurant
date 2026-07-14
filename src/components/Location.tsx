@@ -3,7 +3,8 @@ import { site, whatsappLink } from "@/lib/site-data";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
 export default function Location() {
-  const mapSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&output=embed`;
+  const mapQuery = `Sushino Restaurant, ${site.address.street}, ${site.address.city}`;
+  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=17&output=embed`;
 
   return (
     <section id="local" className="relative bg-ink-soft py-28">

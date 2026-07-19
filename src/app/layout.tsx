@@ -53,6 +53,9 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   robots: { index: true, follow: true },
+  verification: {
+    google: "waeInN0RMtGlnLNiyvp-NS-JtnXBWAhGHC_rGUUAHxA",
+  },
 };
 
 const jsonLd = {
